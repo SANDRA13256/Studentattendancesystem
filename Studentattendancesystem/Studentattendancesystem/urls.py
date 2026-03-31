@@ -1,0 +1,31 @@
+"""
+URL configuration for Studentattendancesystem project.
+
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/6.0/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  path('', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.urls import include, path
+    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+"""
+from django.contrib import admin
+from django.urls import path
+from Attendanceapp import views
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('students/create/', views.StudentCreateView.as_view(), name='student_create'),
+    path('students/', views.StudentListView.as_view(), name='student_list'),
+    path('students/<int:pk>/update/', views.StudentUpdateView.as_view(), name='student_update'),
+    path('students/<int:pk>/delete/', views.StudentDeleteView.as_view(), name='student_delete'),
+    path('students/<int:pk>/', views.StudentDetailView.as_view(), name='student_detail'),
+    path('attendance/create/', views.AttendanceCreateView.as_view(), name='attendance_create'),
+    path('attendance/', views.AttendanceListView.as_view(), name='attendance_list'),
+    path('attendance/<int:pk>/update/', views.AttendanceUpdateView.as_view(), name='attendance_update'),
+    path('attendance/<int:pk>/delete/', views.AttendanceDeleteView.as_view(), name='attendance_delete'),
+]

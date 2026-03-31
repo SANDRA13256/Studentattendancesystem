@@ -1,0 +1,42 @@
+
+<h1>Students</h1>
+<a href="{% url 'student_create' %}">Add Student</a>
+<ul>
+    {% for student in object_list %}
+        <li>{{ student.name }} ({{ student.student_id }})
+            <a href="{% url 'student_detail' student.pk %}">View</a>
+       <!DOCTYPE html>
+<html>
+<head>
+    <title>Students</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        a {
+            text-decoration: none;
+            color: #007bff;
+            margin-left: 10px;
+        }
+        a:hover {
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+         <a href="{% url 'student_update' student.pk %}">Edit</a>
+            <a href="{% url 'student_delete' student.pk %}">Delete</a>
+        </li>
+    {% endfor %}
+</ul>
+ </body>
+</html>
+
